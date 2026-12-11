@@ -2,6 +2,16 @@ Volume-to-volume translation by CNNs trained on paired data
 =============
 written by Shizuo KAJI
 
+> [!IMPORTANT]
+> **This Chainer code is no longer developed. Please move to [medical-image-translation](https://github.com/shizuo-kaji/medical-image-translation).**
+> It is the PyTorch successor of PairedVolumeTranslation (together with PairedImageTranslation and UnpairedImageTranslation): the same paired/unpaired methods with a desktop GUI and CLI, CPU / NVIDIA GPU / Apple silicon support, DICOM, NIfTI and NRRD input and output, folder-wise conversion and quality evaluation.
+> Your existing data layout and training options can be imported directly, for example
+> `medical-image-translation import-legacy result/<run>/args.json imported-study`,
+> then `medical-image-translation check imported-study/study.toml` and `medical-image-translation train imported-study/study.toml --out runs/imported`.
+> To build the study by hand instead, run `medical-image-translation manifest data imported-study/cases.csv --mode paired --ndim 3` and `medical-image-translation init imported-study/study.toml --manifest imported-study/cases.csv --recipe segmentation-3d` (`paired-volume` for regression) before `check`.
+> Models trained with this repository cannot be loaded there and must be retrained.
+> See the [migration guide](https://github.com/shizuo-kaji/medical-image-translation/blob/main/docs/migration.md) ([日本語](https://github.com/shizuo-kaji/medical-image-translation/blob/main/docs/migration.ja.md)) for a flag-by-flag mapping.
+
 CAUTION: This code is at an early beta stage!
 
 This is an implementation of volume-to-volume translation using a paired volume dataset.
